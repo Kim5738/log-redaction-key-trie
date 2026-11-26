@@ -74,3 +74,10 @@ A pattern that is a substring of a benign key will redact that key too. With
 though its value is not a secret. There is no way to distinguish the two from
 the key name alone, so the library errs toward over-redaction: leaking a secret
 is worse than blanking a policy URL.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
